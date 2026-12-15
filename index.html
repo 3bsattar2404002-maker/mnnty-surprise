@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>مفاجأة لمنونتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--night:#1d0f2b;--rose:#e8728a;--gold:#ecc66f;--ivory:#fff4ea}
+    *{box-sizing:border-box} html,body{height:100%;margin:0}
+    body{overflow:hidden;color:var(--ivory);font-family:Tajawal,system-ui,sans-serif;
+      background:radial-gradient(circle at 50% 20%,#4b275e,var(--night) 70%)}
+    .stars{position:fixed;inset:0;opacity:.7;background-image:radial-gradient(1px 1px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 80% 12%,#fff,transparent),radial-gradient(1px 1px at 45% 35%,#fff,transparent),radial-gradient(1px 1px at 90% 55%,#fff,transparent)}
+    main{position:relative;min-height:100%;display:grid;place-items:center;padding:24px;text-align:center}
+    .intro{display:flex;flex-direction:column;align-items:center;gap:22px}
+    .hint{font-family:"Aref Ruqaa",serif;font-size:clamp(28px,7vw,44px);margin:0}
+    .sub{margin:0;color:#f7c1c9}
+    .envelope{position:relative;width:min(84vw,340px);aspect-ratio:3/2;border:0;border-radius:12px;
+      background:linear-gradient(160deg,#f3a3b3,var(--rose);cursor:pointer;
+      box-shadow:0 24px 60px #0008}.envelope:before{content:"";position:absolute;inset:0;
+      background:linear-gradient(200deg,#f08aa0,#d95f7b);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+      border-radius:12px}.envelope:after{content:"❤";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+      width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#8a2a45;
+      background:radial-gradient(circle at 35% 30%,#ffd98a,var(--gold) 45%,#b98a2e);box-shadow:0 6px 16px #0006}
+    .letter,.memories{position:fixed;inset:0;display:none;place-items:center;padding:20px}
+    .letter.show,.memories.show{display:grid}
+    .card{width:min(94vw,520px);max-height:88vh;overflow:auto;color:#4a2236;background:#fff4ea;
+      border-radius:14px;padding:28px;box-shadow:0 30px 80px #000a}
+    .card h2,.card h1{font-family:"Aref Ruqaa",serif;color:#b8325a;margin-top:0}
+    .card p{font-family:"Aref Ruqaa",serif;font-size:clamp(18px,5vw,23px);line-height:1.9}
+    .sign{text-align:left;color:#b8325a}
+    button.action{font:700 16px Tajawal,sans-serif;border:0;border-radius:999px;padding:12px 24px;
+      background:linear-gradient(135deg,#f6dd9c,var(--gold));color:#3a1a4a;cursor:pointer}
+    .memories{align-content:center;grid-template-rows:auto 1fr auto;gap:14px}
+    .memory{width:min(92vw,520px);max-height:72vh;overflow:auto;text-align:center}
+    .memory h2{font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:28px}
+    .memory p{font-family:"Aref Ruqaa",serif;font-size:clamp(19px,5vw,23px);line-height:1.9;margin:8px auto}
+    .nav{display:flex;gap:14px;justify-content:center}
+    .nav button{width:44px;height:44px;border:1px solid #ecc66f88;border-radius:50%;background:none;color:var(--gold);font-size:22px}
+    .music{position:fixed;top:14px;left:14px;width:44px;height:44px;border:1px solid #ffffff44;border-radius:50%;
+      background:#ffffff18;color:white;font-size:20px;z-index:5}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <button id="music" class="music" aria-label="تشغيل الموسيقى">♫</button>
+  <main id="intro">
+    <div class="intro">
+      <p class="hint">فيه حاجة مستنياكي يا منونتي</p>
+      <button id="envelope" class="envelope" aria-label="افتحي المظروف"></button>
+      <p class="sub">اضغطي على المظروف</p>
+    </div>
+  </main>
+  <section id="letter" class="letter" aria-live="polite">
+    <div class="card">
+      <h2>إلى منونتي،</h2>
+      <p>مش عارف أبدأ منين، بس عارف إن وجودك في حياتي حاجة حلوة أوي.</p>
+      <p>بتفرّقي في يومي من غير ما تحسي، وضحكتك بتنوّر أتقل الأيام.</p>
+      <p>عملتلك الصفحة دي علشان أقولك حاجة بسيطة: أنا ممتن إنك موجودة.</p>
+      <p>ربنا يخليكي ليا، ويفضل كل يوم معاكي أحلى من اللي قبله.</p>
+      <p class="sign">دايمًا ليكي، أحمودك</p>
+      <button id="goMemories" class="action">تعالي نشوف ذكرياتنا</button>
+    </div>
+  </section>
+  <section id="memories" class="memories">
+    <div class="memory">
+      <h2 id="memoryTitle"></h2>
+      <p id="memoryText"></p>
+    </div>
+    <div class="nav">
+      <button id="prev" aria-label="السابق">›</button>
+      <button id="next" aria-label="التالي">‹</button>
+    </div>
+  </section>
+  <script>
+    const envelope=document.querySelector('#envelope');
+    const intro=document.querySelector('#intro');
+    const letter=document.querySelector('#letter');
+    envelope.addEventListener('click',()=>{
+      envelope.className+=' opened';
+      setTimeout(()=>intro.classList.add('hidden'),350);
+      setTimeout(()=>letter.classList.add('show'),450);
+    });
+    document.querySelector('#goMemories').addEventListener('click',()=>{
+      letter.classList.remove('show');
+      memories.classList.add('show');
+      show(0);
+    });
+    const memories=document.querySelector('#memories');
+    const items=[
+      ['أول خروجة','فاكرة يا منونتي أول خروجة لينا سوا؟ كان أحلى يوم قضيته في حياتي. أول مرة أحس إني مرتاح ونسيت الدنيا ومش مركّز في أي حاجة غير إني بتأملك. كنتي زي القمر. بحبك يا منونتي.'],
+      ['يوم أنطونيادوس','فاكرة يا منونتي يوم ٢٢/٤؟ خرجنا وروحنا أنطونيادوس وضحكنا واتصورنا وأجرنا عجل وفرجنا على الفيلم وختمنا اليوم بالزحليقة. عملتها علشانك، علشان بحبك وبحب فرحتك.'],
+      ['آخر يوم امتحانات','فاكرة يا منونتي آخر يوم امتحانات ليكي؟ أنهيتي سنة تانية بنجاح يا عسل. فاضل سنتين وبتقربي أكتر لخريجتنا. فخور بيكي أوي وبكل تعب وسهر وصل لليوم ده.'],
+      ['أخيرًا شُفتك','فاكرة يا منونتي يوم ٢٣/٦؟ كان آخر يوم امتحانات ليا، وأخيرًا شُفتك في الشركة بعد سنة كاملة من غير ما أنزلها. كنتي وحشاني أوي وقعدنا نلف ونلف ونلف واتصورنا وكنتي زي القمر.'],
+      ['عيد ميلادك','٩/٨، اليوم اللي جت فيه أحلى حاجة في الدنيا كلها. حبيبتي وبنتي وصحبتي وكل اللي ليا في الدنيا. ربنا يحفظك ويباركلي فيكي.'],
+      ['أنا بحبك أوي','أنا بحبك أوي يا عيون أحمودك. بحبك حب مش قادر أوصفه، أنا بعشقك، مش بس بحبك. إنتي كل دنيتي: حبيبتي وبنتي وصحبتي وأمي وأختي وأعزّ ما أملك في الدنيا. طول ما إحنا في ضهر بعض عمر حاجة ما تقدر تفرّقنا.']
+    ];
+    let index=0;
+    function show(i){index=(i+items.length)%items.length;document.querySelector('#memoryTitle').textContent=items[index][0];document.querySelector('#memoryText').textContent=items[index][1]}
+    document.querySelector('#prev').onclick=()=>show(index-1);
+    document.querySelector('#next').onclick=()=>show(index+1);
+    let sx=null;
+    memories.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+    memories.addEventListener('touchend',e=>{if(sx!==null){const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(index+(d<0?-1:1))}});
+    const music=document.querySelector('#music');
+    let ctx,osc,timer;
+    music.onclick=()=>{
+      if(!ctx){ctx=new (AudioContext||webkitAudioContext)();play()}
+      else if(ctx.state==='running'){ctx.suspend();clearInterval(timer)}
+      else{ctx.resume();play()}
+    };
+    function play(){
+      clearInterval(timer);
+      const notes=[76,79,84,83,81,79,77,76];
+      let n=0;
+      timer=setInterval(()=>{
+        const o=ctx.createOscillator(),g=ctx.createGain();
+        o.frequency.value=440*Math.pow(2,(notes[n++%notes.length]-69)/12);
+        o.type='sine';g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.8);
+        o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.9);
+      },340);
+    }
+  </script>
+</body>
+</html>
